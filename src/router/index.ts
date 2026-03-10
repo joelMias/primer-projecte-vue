@@ -1,6 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router'
-import HomePage from '../views/HomePage.vue'
+import HomePage from '../views/homePage/HomePage.vue'
 import LoginForm from '../components/login/LoginForm.vue'
+import Dashboard from '../views/dashboard/Dashboard.vue'
 
 const routes = [
   {
@@ -9,10 +10,15 @@ const routes = [
     component: HomePage
   },
   {
-  path: '/login',
-  name: 'Login',
-  component: LoginForm
-}
+    path: '/login',
+    name: 'Login',
+    component: LoginForm
+  },
+  {
+    path: '/dashboard',
+    name: 'Dashboard',
+    component: Dashboard
+  }
 ]
 
 const router = createRouter({
