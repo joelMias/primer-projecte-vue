@@ -1,5 +1,8 @@
 <template>
-  <router-view />
+  <IonApp>
+    <AppHeader />
+    <router-view />
+  </IonApp>
 </template>
 
 <script setup lang="ts">

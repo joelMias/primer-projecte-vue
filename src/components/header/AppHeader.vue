@@ -10,6 +10,9 @@
                 <IonButton class="buttonRegister">
                     Login / Sign Up
                 </IonButton>
+                <IonButton class="buttonRegister" @click="tancarSessio">
+                    Logout
+                 </IonButton>
             </IonButtons>
         </IonToolbar>
     </IonHeader>
@@ -23,6 +26,20 @@ import {
   IonButtons,
   IonButton
 } from '@ionic/vue';
+import { ref, computed } from 'vue';
+import { useRouter } from 'vue-router'
+
+const router = useRouter();
+
+const usuari = ref(JSON.parse(localStorage.getItem('usuariActual') || 'null'));
+const logeado = computed(() => !!usuari.value);
+
+
+const tancarSessio = () => {
+  localStorage.removeItem('usuariActual');
+  usuari.value = null;
+  router.push('/login');
+};
 
 </script>
 

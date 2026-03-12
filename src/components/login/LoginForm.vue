@@ -14,7 +14,7 @@
 
           <ion-button expand="block" type="submit" :disabled="loading">
             <span v-if="!loading">Entrar</span>
-            <ion-spinner v-else name="crescent" /> <!-- loader mientras carga -->
+            <ion-spinner v-else name="crescent" /> <!-- loader per fer la carga -->
           </ion-button>
         </form>
       </div>
@@ -72,32 +72,6 @@ const handleRegister = async () => {
     return;
   }
 
-
-  //Aquest codi es insegur per un projecte real, j que guardem les contrassenyes amb text pla
-
-  /*const usuarisRef = collection(db, "usuarios");
-  const q = query(usuarisRef, where("email", "==", registerEmail.value));
-  const querySnapshot = await getDocs(q);
-
-  if (!querySnapshot.empty) {
-    console.log("Aquest usuari ja existeix, pots iniciar sessió.");
-    return;
-  }
-
-  //Afegir un nou usuari
-  try {
-    const docRef = await addDoc(usuarisRef, {
-      nombre: fullName.value,
-      email: registerEmail.value,
-      password: registerPassword.value
-    });
-    console.log("Usuari registrat correctament!");
-    console.log("Documento agregado con ID:", docRef.id);
-  } catch (e) {
-    console.error("Error afegint usuari:", e);
-    console.log("Hi ha hagut un error registrant l'usuari.");
-  }*/
-
   try {
     const auth = getAuth();
     // Crear un usuari
@@ -146,9 +120,6 @@ const handleLogin = async () => {
     const user = userCredential.user;
     console.log("Login correcte! UID:", user.uid);
 
-    //redirigim al usuari a la ruta especificada al index.ts
-    router.push('/dashboard');
-
     //aqui intentem de llegir les dades adicionals (nom d'usuari...)
     try {
       const docRef = doc(db, "usuaris", user.uid);
@@ -156,9 +127,11 @@ const handleLogin = async () => {
 
       if (docSnap.exists()) {
         // Dades adicionals trobades
-        const userData = docSnap.data();
-        console.log("Benvingut/da", userData.nombre);
-        //FALTA INTENTAR DE GUARDAR EL USERDATA EN ALGUN STORE PER PODER FER SERVIR LES DADES EN EL DASHBOARD
+        const dadesUsuari = docSnap.data();
+        console.log("Benvingut/da", dadesUsuari.nombre);
+
+        // Guardem dades al localStorage per usar-les al Dashboard
+        localStorage.setItem("usuariActual", JSON.stringify(dadesUsuari));
       } else {
         // No hi han documents adicionals Firestore per aquest UID
         console.log("No s'han trobat dades addicionals de l'usuari.");
@@ -177,6 +150,9 @@ const handleLogin = async () => {
     //Al final de tot sempre desactivem el loader
     loading.value = false;
   }
+
+  //redirigim al usuari a la ruta especificada al index.ts
+  router.push('/dashboard');
 };
 </script>
 

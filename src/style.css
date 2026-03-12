@@ -4,6 +4,8 @@
   --primary-color: #4CAF50;
   --secondary-color: #f44336;
   --header-color: #002849;
+  --background-card-color: #666;
+  --background-card-tasc: #fff;
   font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
 
   --font-size-small: 0.8rem;
@@ -21,4 +23,9 @@ html, body, #app {
 
 ion-page, ion-content {
   background-color: var(--background-color);
+}
+
+.toast-blanc {
+  --background: var(--background-color);
+  --color: var(--text-color);
 }

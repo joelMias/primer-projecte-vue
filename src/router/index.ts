@@ -17,7 +17,12 @@ const routes = [
   {
     path: '/dashboard',
     name: 'Dashboard',
-    component: Dashboard
+    component: Dashboard,
+    meta: { requiresAuth: true } 
+  },
+  {
+    path: '/',
+    redirect: '/dashboard'
   }
 ]
 
